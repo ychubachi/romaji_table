@@ -1213,7 +1213,7 @@ zn	ん
 zo	」
 zqh	ゎ
 zr	でした
-zs	ません
+zs	ました
 zv,	ゔゅん
 zv.	ゔぇん
 zv/	ゔょん
@@ -1229,7 +1229,7 @@ zvo	ゔぇっ
 zvp	ゔょっ
 zvu	ゔぃっ
 zvy	ゔゃっ
-zw	ました
+zw	ません
 zx	ます
 zy	っ
 zz	ゔ
