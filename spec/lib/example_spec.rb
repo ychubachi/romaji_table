@@ -17,6 +17,10 @@ describe 'romaji_tableコマンド' do
     expect(実行('original')).to eq File.read("#{root}/original.txt", encoding: 'UTF-8')
   end
 
+  it 'オリジナル配列（QWERTY用）の変換表は，original_qwerty.txtと一致する' do
+    expect(実行('original_qwerty')).to eq File.read("#{root}/original_qwerty.txt", encoding: 'UTF-8')
+  end
+
   it 'JLOD配列の変換表を出力する' do
     expect(実行('JLOD').lines(chomp: true)).
       to include("dhi\tでぃ", "tnx\tてぃん", "wvq\tうぉん", "vva\tゔぁ", ",\t，")
