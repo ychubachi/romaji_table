@@ -8,8 +8,19 @@ if ARGV.empty? || %w[-h --help].include?(ARGV.first)
   puts <<-USAGE
 RomajiTable #{RomajiTable::VERSION}
 使い方: romaji_table 定義ファイル.rb > 変換表.txt
+        romaji_table --atok[=元のスタイル.STY] 定義ファイル.rb > スタイル.STY
   USAGE
   exit
+end
+
+if ARGV.first =~ /\A--atok(?:=(.+))?\z/
+  ARGV.shift
+  RomajiTable::C変換表.形式 = :atok
+  if (雛形 = $1)
+    abort "ファイルが見つかりません: #{雛形}" unless File.file?(雛形)
+    RomajiTable::C変換表.雛形 = File.binread(雛形)
+  end
+  abort '定義ファイルを指定してください' if ARGV.empty?
 end
 
 定義ファイル = ARGV.shift

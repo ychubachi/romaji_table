@@ -1,9 +1,18 @@
 # -*- coding: utf-8 -*-
 require_relative 'c鍵盤'
+require_relative 'catokスタイル'
 
 module RomajiTable
   class C変換表
     class C変換 < Struct.new(:文字, :打鍵順, :次開始鍵)
+    end
+
+    class << self
+      # 出力の形式（nilはMozc用，:atokはATOKのスタイルファイル）
+      attr_accessor :形式
+
+      # ATOKのスタイルファイルの雛形
+      attr_accessor :雛形
     end
 
     attr :表
@@ -38,6 +47,13 @@ module RomajiTable
     # MozcやGoogle日本語入力の設定画面は，「入力」の列で昇順に並べ替えた状態だと，
     # 昇順でないファイルを正しくインポートできない（「出力」の列が空になる）．
     def 出力
+      if self.class.形式 == :atok
+        規則 = @表.map {|変換| [ローマ字(変換.打鍵順), 変換.文字]}
+        $stdout.binmode
+        $stdout.write CATOKスタイル.new(規則).スタイルファイル(self.class.雛形)
+        return
+      end
+
       @表.sort_by {|変換| ローマ字(変換.打鍵順)}.each do |変換|
         puts 文字列化(変換)
       end

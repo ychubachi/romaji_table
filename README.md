@@ -30,6 +30,10 @@ Or install it yourself as:
 - [QWERTY版](MANUAL-qwerty.org)（変換表は`original_qwerty.txt`）
 - [Dvorak版](MANUAL-dvorak.org)（変換表は`original.txt`）
 
+Windows版ATOKのスタイルファイルも作成できます．
+
+    $ bin/romaji_table --atok=ATOK36.STY lib/example/original_qwerty.rb > tantan.STY
+
 ## Contributing
 
 1. Fork it
