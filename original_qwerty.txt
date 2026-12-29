@@ -1212,6 +1212,7 @@ zm	・
 zn	ん
 zo	」
 zqh	ゎ
+zs	ません
 zv,	ゔゅん
 zv.	ゔぇん
 zv/	ゔょん
@@ -1227,6 +1228,7 @@ zvo	ゔぇっ
 zvp	ゔょっ
 zvu	ゔぃっ
 zvy	ゔゃっ
+zw	ました
 zx	ます
 zy	っ
 zz	ゔ
