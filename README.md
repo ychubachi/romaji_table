@@ -25,7 +25,10 @@ Or install it yourself as:
 
     $ bin/romaji_table lib/example/original_qwerty.rb > original_qwerty.txt
 
-オリジナル配列の打ち方は[打ち方マニュアル（QWERTY版）](MANUAL.md)を参照してください．
+オリジナル配列の打ち方は，次のマニュアルを参照してください．
+
+- [QWERTY版](MANUAL-qwerty.org)（変換表は`original_qwerty.txt`）
+- [Dvorak版](MANUAL-dvorak.org)（変換表は`original.txt`）
 
 ## Contributing
 

@@ -829,6 +829,15 @@ qeu	うぃっ
 qei	うぅっ
 qeo	うぇっ
 qep	うぉっ
+zch	ゔぁ
+zck	ゔぅ
+zc;	ゔぉ
+zcn	ゔぁん
+zc,	ゔぅん
+zc/	ゔぉん
+zcy	ゔぁっ
+zci	ゔぅっ
+zcp	ゔぉっ
 fsh	けぁ
 fsj	けぃ
 fsk	けぅ
