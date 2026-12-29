@@ -34,6 +34,14 @@ Windows版ATOKのスタイルファイルも作成できます．
 
     $ bin/romaji_table --atok=ATOK36.STY lib/example/original_qwerty.rb > tantan.STY
 
+配列の定義（`lib/example/original.rb`）を変えたら，変換表を作り直してテストします．
+
+    $ bundle exec rake tables
+    $ bundle exec rspec
+
+`tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，ATOK用のファイルも`tmp/`に作ります．
+テストでは，マニュアルにある打ち方の例が変換表と一致するかも確かめます．
+
 ## Contributing
 
 1. Fork it
