@@ -8,10 +8,10 @@
 
 左手で子音，右手で母音を打つ配列です．打ち方は，次のマニュアルを参照してください．
 
-![たんたん配列（仮称）の配列図（QWERTY版）](images/layout-qwerty.svg)
+![たんたん配列（仮称）の配列図（QWERTY版）](docs/images/layout-qwerty.svg)
 
-- [QWERTY版](MANUAL-qwerty.org)（変換表は`original_qwerty.txt`）
-- [Dvorak版](MANUAL-dvorak.org)（変換表は`original.txt`）
+- [QWERTY版](docs/MANUAL-qwerty.org)（変換表は`tables/tantan-qwerty.txt`）
+- [Dvorak版](docs/MANUAL-dvorak.org)（変換表は`tables/tantan-dvorak.txt`）
 
 変換表をIMEに読み込む方法も，マニュアルにあります．
 
@@ -27,25 +27,25 @@ Ruby 4.1で動作を確認しています．
 
 定義ファイルから変換表を作ります．
 
-    $ bin/romaji_table lib/example/original_qwerty.rb > original_qwerty.txt
+    $ bin/romaji_table layouts/tantan-qwerty.rb > tables/tantan-qwerty.txt
 
 Windows版ATOKのスタイルファイルも作成できます．
 
-    $ bin/romaji_table --atok=ATOK36.STY lib/example/original_qwerty.rb > tantan.STY
+    $ bin/romaji_table --atok=ATOK36.STY layouts/tantan-qwerty.rb > tantan.STY
 
-`lib/example/`には，次の定義があります．
+`layouts/`には，次の定義があります．
 
-- `original.rb`: たんたん配列（Dvorak版）
-- `original_qwerty.rb`: たんたん配列（QWERTY版）
+- `tantan.rb`: たんたん配列（Dvorak版）
+- `tantan-qwerty.rb`: たんたん配列（QWERTY版）
 - `JLOD.rb`: JLOD配列
 - `訓令式.rb`: 訓令式ローマ字
 
 ## 開発
 
-配列の定義（`lib/example/original.rb`）を変えたら，変換表と配列図を作り直してテストします．
+配列の定義（`layouts/tantan.rb`）を変えたら，変換表と配列図を作り直してテストします．
 
     $ bundle exec rake tables
-    $ bundle exec rspec
+    $ bundle exec rake
 
 `tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，ATOK用のファイルも`tmp/`に作ります．
 テストでは，マニュアルにある打ち方の例が変換表と一致するかも確かめます．

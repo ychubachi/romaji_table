@@ -14,17 +14,17 @@
 
 * 準備
 
-変換表 ~original_qwerty.txt~ を、MozcまたはGoogle日本語入力に読み込みます。
+変換表 ~tables/tantan-qwerty.txt~ を、MozcまたはGoogle日本語入力に読み込みます。
 
 1. OSのキーボード配列を、英語（US）のQWERTYにします。
 2. 今のローマ字テーブルを使い続けたい場合は、先にエクスポートして控えを取ります。
 3. Mozcの設定で「ローマ字テーブル」の「編集...」を開きます。
-4. 「編集」メニューの「インポート...」で ~original_qwerty.txt~ を選びます。
+4. 「編集」メニューの「インポート...」で ~tables/tantan-qwerty.txt~ を選びます。
 5. 設定を保存し、アプリケーションを開き直します。
 
 インポートの前に、表の見出し（「入力」など）をクリックしないでください。並べ替えた状態でインポートすると、「出力」の列が空になることがあります。空になったときは、「キャンセル」で画面を閉じ、開き直してからインポートします。
 
-~original.txt~ はDvorak用です。OSの配列がQWERTYのときは使えません。
+~tables/tantan-dvorak.txt~ はDvorak用です。OSの配列がQWERTYのときは使えません。
 
 ** ATOK（Windows版）で使う
 
@@ -35,7 +35,7 @@ ATOKでは、スタイルファイルを作って読み込みます。ATOK 36で
 3. ［スタイル操作］の［ファイルを指定して追加］で、できたファイルを読み込みます。
 
 #+BEGIN_SRC sh
-bin/romaji_table --atok=ATOK36.STY lib/example/original_qwerty.rb > tantan.STY
+bin/romaji_table --atok=ATOK36.STY layouts/tantan-qwerty.rb > tantan.STY
 #+END_SRC
 
 ATOKに登録できるローマ字は550個までなので、次の打ち方は省いています。
@@ -274,5 +274,5 @@ ATOKに登録できるローマ字は550個までなので、次の打ち方は�
 * 変換表の作り直し
 
 #+BEGIN_SRC sh
-bin/romaji_table lib/example/original_qwerty.rb > original_qwerty.txt
+bin/romaji_table layouts/tantan-qwerty.rb > tables/tantan-qwerty.txt
 #+END_SRC

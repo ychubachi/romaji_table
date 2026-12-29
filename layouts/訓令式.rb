@@ -4,7 +4,7 @@
 ## - http://www.mext.go.jp/b_menu/hakusho/nc/k19541209001/k19541209001.html
 ## ================================================================
 
-require_relative '../romaji_table'
+require_relative '../lib/romaji_table'
 
 鍵盤登録 RomajiTable::Qwerty
 

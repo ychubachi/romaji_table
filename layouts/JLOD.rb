@@ -4,7 +4,7 @@
 ## - http://www.mikage.to/jlod/
 ## ================================================================
 
-require_relative '../romaji_table'
+require_relative '../lib/romaji_table'
 
 @開始鍵 = {
   あ行: nil,

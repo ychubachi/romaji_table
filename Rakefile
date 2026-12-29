@@ -5,7 +5,7 @@ RSpec::Core::RakeTask.new(:spec)
 
 require 'yard'
 YARD::Rake::YardocTask.new do |t|
-  t.files   = ['lib/**/*.rb', 'spec/**/*_spec.rb']
+  t.files   = ['lib/**/*.rb', 'layouts/*.rb', 'spec/**/*_spec.rb']
   t.options = ['--private'] # optional arguments
 end
 
@@ -31,14 +31,14 @@ task :tables do
     puts "#{出力先}: #{変更 ? '更新' : '変更なし'}"
   end
 
-  {'original' => 'dvorak', 'original_qwerty' => 'qwerty'}.each do |定義, 鍵盤|
-    生成.call("#{定義}.txt", 'bin/romaji_table', "lib/example/#{定義}.rb")
-    生成.call("images/layout-#{鍵盤}.svg", 'script/layout_svg', 鍵盤, "#{定義}.txt")
+  {'tantan' => 'dvorak', 'tantan-qwerty' => 'qwerty'}.each do |定義, 鍵盤|
+    生成.call("tables/tantan-#{鍵盤}.txt", 'bin/romaji_table', "layouts/#{定義}.rb")
+    生成.call("docs/images/layout-#{鍵盤}.svg", 'script/layout_svg', 鍵盤, "tables/tantan-#{鍵盤}.txt")
     next unless File.file?(雛形)
     mkdir_p 'tmp', verbose: false
-    生成.call("tmp/tantan_#{鍵盤}.STY", 'bin/romaji_table', "--atok=#{雛形}", "lib/example/#{定義}.rb")
+    生成.call("tmp/tantan_#{鍵盤}.STY", 'bin/romaji_table', "--atok=#{雛形}", "layouts/#{定義}.rb")
   end
   puts "ATOK用は作りませんでした（#{雛形}がありません）" unless File.file?(雛形)
 end
 
-task :default => :yard
+task :default => [:spec, :cucumber]
