@@ -60,7 +60,7 @@ module RomajiTable
       if 打鍵順.is_a?(Array) == false
         raise '打鍵順は配列で与えてください'
       end
-      結果 = ''
+      結果 = +''
       打鍵順.each do |位置|
         unless 位置[:範囲外]
           x = @鍵盤[位置[:左右]][位置[:段]][位置[:番号]]
@@ -69,7 +69,7 @@ module RomajiTable
         end
 
         if 位置[:シフト]
-          x.upcase!
+          x = x.upcase
         end
 
         結果 << x

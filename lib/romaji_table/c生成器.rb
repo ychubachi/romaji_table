@@ -19,7 +19,7 @@ module RomajiTable
     attr :鍵盤母音順
 
     # 生成された変換表の配列
-    attr :変換表配列, true
+    attr_accessor :変換表配列
 
     # {RomajiTable::C五十音}の実体への参照
     attr :五十音

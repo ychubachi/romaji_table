@@ -7,9 +7,9 @@ module RomajiTable
     def self.delegate(*methods)
       methods.each do |method_name|
         eval <<-RUBY, TOPLEVEL_BINDING, '(__DELEGATE__)', 1
-          def #{method_name}(*args, &b)
+          def #{method_name}(*args, **opts, &b)
             ::RomajiTable::C生成器.
-              instance.send(#{method_name.inspect}, *args, &b)
+              instance.send(#{method_name.inspect}, *args, **opts, &b)
           end
         RUBY
       end

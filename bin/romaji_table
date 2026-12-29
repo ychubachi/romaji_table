@@ -1,6 +1,18 @@
 #! /usr/bin/env ruby
+# -*- coding: utf-8 -*-
 
-require "bundler/setup"
+$LOAD_PATH.unshift File.expand_path('../lib', __dir__)
 require 'romaji_table'
 
-RomajiTable::Main.new(ARGV.dup).execute!
+if ARGV.empty? || %w[-h --help].include?(ARGV.first)
+  puts <<-USAGE
+RomajiTable #{RomajiTable::VERSION}
+使い方: romaji_table 定義ファイル.rb > 変換表.txt
+  USAGE
+  exit
+end
+
+定義ファイル = ARGV.shift
+abort "ファイルが見つかりません: #{定義ファイル}" unless File.file?(定義ファイル)
+
+load File.expand_path(定義ファイル)
