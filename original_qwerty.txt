@@ -1256,7 +1256,7 @@ zqh	ゎ
 zfh	ゕ
 zfl	ゖ
 zsk	っ
-za	ん
+zn	ん
 er	，
 ew	．
 -	ー
