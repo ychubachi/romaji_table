@@ -1257,12 +1257,12 @@ zfh	ゕ
 zfl	ゖ
 zy	っ
 zn	ん
-er	，
-ew	．
 z,	、
 z.	。
 z/	？
 zm	・
+zi	「
+zo	」
 -	ー
 zx	です
 zc	ます
