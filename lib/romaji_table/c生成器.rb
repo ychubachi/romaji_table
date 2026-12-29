@@ -18,9 +18,6 @@ module RomajiTable
     # 鍵盤にある母音の順番を左からの番号で指定
     attr :鍵盤母音順
 
-    # 生成された変換表の配列
-    attr_accessor :変換表配列
-
     # {RomajiTable::C五十音}の実体への参照
     attr :五十音
 
@@ -35,7 +32,6 @@ module RomajiTable
       @鍵盤   = C鍵盤.new
       @変換表 = C変換表.new(@鍵盤)
 
-      @変換表配列 = []
       @二重母音 = nil
 
       # 01234    04321
@@ -69,26 +65,6 @@ module RomajiTable
 
     def 行拗音化(行, 列, 拗音)
       @五十音.拗音(行, 列, 拗音)
-    end
-
-    # 文字（または記号）を登録する
-    #
-    # @param [String] 文字 登録する文字
-    # @param [Array] 確定鍵 確定する鍵の位置の配列
-    # @return [Array] 変換表配列
-    def 単文字登録(文字, 確定鍵)
-      if 文字.is_a?(String) == false
-        raise '文字は文字列で指定してください'
-      end
-      if 確定鍵.is_a?(Array) == false
-        raise '確定鍵は配列で指定してください'
-      end
-
-      ローマ字 = ''
-      確定鍵.each do |位置|
-        ローマ字 += @鍵盤[位置[:左右]][位置[:段]][位置[:番号]]
-      end
-      変換表作成(ローマ字, 文字)
     end
 
     # 子音と母音の位置を指定する．
@@ -180,9 +156,6 @@ module RomajiTable
 
     def 変換表出力
       @変換表.出力
-      # @変換表配列.each do |ローマ字, かな|
-      #   puts "#{ローマ字}\t#{かな}"
-      # end
     end
 
     def 変換表消去
@@ -197,11 +170,6 @@ module RomajiTable
     end
 
     private
-
-    def 変換表作成(ローマ字, かな)
-      @変換表配列 << [ローマ字, かな]
-      [ローマ字, かな]
-    end
 
     # 指定に基づき，「かな」の配列を得る操作
     #
@@ -244,7 +212,7 @@ module RomajiTable
       when Hash
         case
         when 確定鍵[:番号] || 確定鍵[:範囲外]
-          [確定鍵]
+          [確定鍵.dup]  # 段省略で，渡された連想配列を書き換えないようにする
         else
           if @鍵盤母音順
           else
