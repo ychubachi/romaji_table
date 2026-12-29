@@ -27,6 +27,8 @@ Or install it yourself as:
 
 `lib/example/original.rb`は，左手で子音，右手で母音を打つ「たんたん配列（仮称）」の定義です．打ち方は，次のマニュアルを参照してください．
 
+![たんたん配列（仮称）の配列図（QWERTY版）](images/layout-qwerty.svg)
+
 - [QWERTY版](MANUAL-qwerty.org)（変換表は`original_qwerty.txt`）
 - [Dvorak版](MANUAL-dvorak.org)（変換表は`original.txt`）
 
@@ -34,7 +36,7 @@ Windows版ATOKのスタイルファイルも作成できます．
 
     $ bin/romaji_table --atok=ATOK36.STY lib/example/original_qwerty.rb > tantan.STY
 
-配列の定義（`lib/example/original.rb`）を変えたら，変換表を作り直してテストします．
+配列の定義（`lib/example/original.rb`）を変えたら，変換表と配列図を作り直してテストします．
 
     $ bundle exec rake tables
     $ bundle exec rspec
