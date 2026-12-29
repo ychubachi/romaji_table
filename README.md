@@ -25,7 +25,7 @@ Or install it yourself as:
 
     $ bin/romaji_table lib/example/original_qwerty.rb > original_qwerty.txt
 
-オリジナル配列の打ち方は，次のマニュアルを参照してください．
+`lib/example/original.rb`は，左手で子音，右手で母音を打つ「たんたん配列（仮称）」の定義です．打ち方は，次のマニュアルを参照してください．
 
 - [QWERTY版](MANUAL-qwerty.org)（変換表は`original_qwerty.txt`）
 - [Dvorak版](MANUAL-dvorak.org)（変換表は`original.txt`）
