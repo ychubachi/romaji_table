@@ -40,6 +40,15 @@ bin/romaji_table --atok=ATOK36.STY layouts/tantan-qwerty.rb > tantan.STY
 
 変換規則は、Mozc用と同じ503個です（ATOKに登録できるのは550個まで）。
 
+** shunti IME（Windows版）で使う
+
+[[https://github.com/shuntilettuce/Japanese-IME-for-HarmonyOS-next][shunti IME]]では、配列のファイルを設定のフォルダーに置いて使います。Windows版で動作を確認しています。
+
+1. ~tables/layout_tantan-qwerty.tsv~ を、 ~%APPDATA%\shunti IME\~ にコピーします。
+2. shunti IMEの設定の「キー配列」で、「たんたん配列」を選びます。
+
+- 数字のすぐあとの ~,~ ~.~ ~/~ は、かなではなく記号になります。「100円」は、 ~100l zn~ と打ちます（ ~100.~ では「100。」になります）。
+
 * 1. キーの配置
 
 左手が子音、右手が母音です。色は、打つ指を表します。

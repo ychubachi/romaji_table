@@ -21,6 +21,14 @@ describe 'romaji_tableコマンド' do
     expect(実行('tantan-qwerty')).to eq File.read("#{root}/tables/tantan-qwerty.txt", encoding: 'UTF-8')
   end
 
+  %w[qwerty dvorak].each do |鍵盤|
+    it "shunti IME用のtables/layout_tantan-#{鍵盤}.tsvは，見出しのほかは変換表と一致する" do
+      行 = File.readlines("#{root}/tables/layout_tantan-#{鍵盤}.tsv", encoding: 'UTF-8')
+      expect(行.first(3)).to match [/\A#! name /, "#! kind romaji\n", "#! base empty\n"]
+      expect(行.drop(3)).to eq File.readlines("#{root}/tables/tantan-#{鍵盤}.txt", encoding: 'UTF-8')
+    end
+  end
+
   it 'JLOD配列の変換表を出力する' do
     expect(実行('JLOD').lines(chomp: true)).
       to include("dhi\tでぃ", "tnx\tてぃん", "wvq\tうぉん", "vva\tゔぁ", ",\t，")

@@ -47,6 +47,7 @@ Windows版ATOKのスタイルファイルも作成できます．
     $ bundle exec rake tables
     $ bundle exec rake
 
+`tables/`の`layout_*.tsv`は，shunti IME（Windows版）用の配列ファイルです．
 `tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，ATOK用のファイルも`tmp/`に作ります．
 テストでは，マニュアルにある打ち方の例が変換表と一致するかも確かめます．
 
