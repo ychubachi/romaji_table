@@ -15,9 +15,19 @@ describe RomajiTable::CATOKスタイル do
     expect(d[0x190..-1].unpack('n*')).to eq [0x61, 0xff71, 0x6b, 0x61, 0xff76, 0xff9e]
   end
 
-  it '分けて打っても打鍵数が変わらない規則を除く' do
-    r = スタイル(['fh', 'か'], ['j', 'い'], ['fgj', 'かい'], ['ffj', 'きょう']).規則
-    expect(r.map(&:last)).to contain_exactly('か', 'い', 'きょう')
+  it '上限に収まるときは，規則を間引かない' do
+    r = スタイル(['fh', 'か'], ['j', 'い'], ['fgj', 'かい']).規則
+    expect(r.map(&:last)).to contain_exactly('か', 'い', 'かい')
+  end
+
+  it '上限を超えるときは，分けて打っても打鍵数が変わらない規則を除く' do
+    # 「かい」などは除けるが，「きょう」と2打の規則は除けない
+    文字 = 'さしすせそたちつてとなにぬねのはひふへほまみむめも'.chars
+    ほか = 文字.product(文字).first(546).map {|組| ['ab', 組.join]}
+    r = スタイル(['fh', 'か'], ['j', 'い'], ['k', 'う'], ['fgj', 'かい'], ['fgk', 'かう'], ['ffj', 'きょう'], *ほか).規則
+    expect(r.length).to eq 550
+    expect(r.map(&:last)).to include('か', 'い', 'う', 'きょう')
+    expect(r.map(&:last)).not_to include('かい', 'かう')
   end
 
   it '上限を超えると例外発生' do

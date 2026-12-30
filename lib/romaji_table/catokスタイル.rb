@@ -36,7 +36,9 @@ module RomajiTable
 
     # @param [Array] 規則 ローマ字とかなの組の配列
     def initialize(規則)
-      @規則 = 厳選(規則).sort_by(&:first)
+      # 上限に収まるときは，定義のとおりに登録する
+      規則 = 厳選(規則) if 規則.length > C上限
+      @規則 = 規則.sort_by(&:first)
       if @規則.length > C上限
         raise "ATOKに登録できるのは#{C上限}個までです（#{@規則.length}個）"
       end

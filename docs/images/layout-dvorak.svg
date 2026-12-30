@@ -112,31 +112,21 @@
 <line x1="40" x2="1083" y1="448" y2="448" stroke="#ddd"/>
 <text x="40" y="498" font-size="17" fill="#222" font-weight="bold" text-anchor="start">3打の音</text>
 <text x="120" y="498" font-size="13" fill="#555" font-weight="normal" text-anchor="start">2打目は、1打目の子音と同じ段で打つ</text>
-<rect x="40" y="512" width="98" height="122" rx="7" fill="#f9d0d9" stroke="#c9647c" stroke-width="1.5"/>
-<text x="89.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">&#39; / A / ;</text>
-<text x="89.0" y="558" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">お列＋母音</text>
-<text x="89.0" y="593" font-size="24" fill="#222" font-weight="bold" text-anchor="middle">こう</text>
-<text x="89.0" y="620" font-size="14" fill="#555" font-weight="normal" text-anchor="middle">U A T</text>
-<rect x="143" y="512" width="98" height="122" rx="7" fill="#fde3b0" stroke="#c08a24" stroke-width="1.5"/>
-<text x="192.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">, / O / Q</text>
-<text x="192.0" y="558" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">え列＋小母音</text>
-<text x="192.0" y="593" font-size="24" fill="#222" font-weight="bold" text-anchor="middle">てぃ</text>
-<text x="192.0" y="620" font-size="14" fill="#555" font-weight="normal" text-anchor="middle">O O H</text>
-<rect x="246" y="512" width="98" height="122" rx="7" fill="#cdeac8" stroke="#4f9a49" stroke-width="1.5"/>
-<text x="295.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">. / E / J</text>
-<text x="295.0" y="558" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">う列＋小母音</text>
-<text x="295.0" y="593" font-size="24" fill="#222" font-weight="bold" text-anchor="middle">ふぁ</text>
-<text x="295.0" y="620" font-size="14" fill="#555" font-weight="normal" text-anchor="middle">I E D</text>
-<rect x="349" y="512" width="98" height="122" rx="7" fill="#c8e0f7" stroke="#4682b9" stroke-width="1.5"/>
-<text x="398.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">P / U / K</text>
-<text x="398.0" y="558" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">拗音</text>
-<text x="398.0" y="593" font-size="24" fill="#222" font-weight="bold" text-anchor="middle">きゃ</text>
-<text x="398.0" y="620" font-size="14" fill="#555" font-weight="normal" text-anchor="middle">U U D</text>
-<rect x="452" y="512" width="98" height="122" rx="7" fill="#c8e0f7" stroke="#4682b9" stroke-width="1.5"/>
-<text x="501.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">Y / I / X</text>
-<text x="501.0" y="558" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">あ列＋母音</text>
-<text x="501.0" y="593" font-size="24" fill="#222" font-weight="bold" text-anchor="middle">かい</text>
-<text x="501.0" y="620" font-size="14" fill="#555" font-weight="normal" text-anchor="middle">U I H</text>
+<rect x="40" y="512" width="168" height="122" rx="7" fill="#fde3b0" stroke="#c08a24" stroke-width="1.5"/>
+<text x="124.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">O / Q</text>
+<text x="124.0" y="555" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">薬指：え列＋小母音</text>
+<text x="124.0" y="588" font-size="21" fill="#222" font-weight="bold" text-anchor="middle">てぃ　O O H</text>
+<text x="124.0" y="618" font-size="12" fill="#555" font-weight="normal" text-anchor="middle">てぃ てゅ でぃ でゅ</text>
+<rect x="213" y="512" width="168" height="122" rx="7" fill="#cdeac8" stroke="#4f9a49" stroke-width="1.5"/>
+<text x="297.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">. / E / J</text>
+<text x="297.0" y="555" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">中指：う列＋小母音</text>
+<text x="297.0" y="588" font-size="21" fill="#222" font-weight="bold" text-anchor="middle">ふぁ　I E D</text>
+<text x="297.0" y="618" font-size="12" fill="#555" font-weight="normal" text-anchor="middle">ふぁ つぁ くぁ うぃ など</text>
+<rect x="386" y="512" width="168" height="122" rx="7" fill="#c8e0f7" stroke="#4682b9" stroke-width="1.5"/>
+<text x="470.0" y="534" font-size="15" fill="#222" font-weight="bold" text-anchor="middle">P / U / K</text>
+<text x="470.0" y="555" font-size="13" fill="#222" font-weight="normal" text-anchor="middle">人差し指：拗音</text>
+<text x="470.0" y="588" font-size="21" fill="#222" font-weight="bold" text-anchor="middle">きゃ　U U D</text>
+<text x="470.0" y="618" font-size="12" fill="#555" font-weight="normal" text-anchor="middle">きゃ しゅ ちょ など</text>
 <text x="40" y="662" font-size="15" fill="#222" font-weight="normal" text-anchor="start">「う」が続く拗音：　きょう　U U H　　　きゅう　U U G</text>
 <text x="40" y="688" font-size="15" fill="#222" font-weight="normal" text-anchor="start">打ち方の例：　たんたん　O B O B　　　にほん　A H I Z</text>
 <text x="576" y="498" font-size="17" fill="#222" font-weight="bold" text-anchor="start">; に続けて打つ</text>
