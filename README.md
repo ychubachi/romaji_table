@@ -29,7 +29,7 @@ Ruby 4.1で動作を確認しています．
 
     $ bin/romaji_table layouts/tantan-qwerty.rb > tables/mozc/tantan-qwerty.txt
 
-Windows版ATOKのスタイルファイルも作成できます．
+Windows版ATOKのスタイルファイルも作成できます．自分のATOKから出力したスタイルファイル（`ATOK36.STY`）をもとに，ローマ字の設定だけを差し替えます．手順はマニュアルにあります．
 
     $ bin/romaji_table --atok=ATOK36.STY layouts/tantan-qwerty.rb > tantan.STY
 
@@ -48,8 +48,8 @@ Windows版ATOKのスタイルファイルも作成できます．
     $ bundle exec rake tables
     $ bundle exec rake
 
-`tables/mozc/`はMozc・Google日本語入力用，`tables/atok/`はWindows版ATOK用（ローマ字の設定だけ），`tables/shunti-ime/`はshunti IME（Windows版）用です．
-`tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，キーなどの設定を残したATOK用のファイルも`tmp/`に作ります．
+`tables/mozc/`はMozc・Google日本語入力用，`tables/shunti-ime/`はshunti IME（Windows版）用です．
+`tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，ATOK用のファイルも`tmp/`に作ります．
 テストでは，マニュアルにある打ち方の例が変換表と一致するかも確かめます．
 
 DSLのメソッドの説明（APIの文書）は，次のコマンドで`doc/`に作れます．

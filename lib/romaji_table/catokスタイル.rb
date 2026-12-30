@@ -46,16 +46,12 @@ module RomajiTable
 
     # スタイルファイルの内容を返す
     #
-    # @param [String] 雛形 ATOKから出力したスタイルファイルの内容．
-    #   与えると，ローマ字の行だけを差し替え，キーや表示色の設定を残す．
-    def スタイルファイル(雛形 = nil)
+    # ローマ字の行だけを差し替え，キーや表示色の設定は残す．
+    # ATOKは，キーや表示色の行がないファイルを読み込まないので，雛形は省略できない．
+    #
+    # @param [String] 雛形 ATOKから出力したスタイルファイルの内容
+    def スタイルファイル(雛形)
       行 = "ローマ字=#{バイナリ.unpack1('H*')}".encode('CP932').b
-      unless 雛形
-        見出し = ["[環境]", "IDCode=ATOKSTYLE36", "Version=28.00", "Revision=1.00",
-                  "[カスタマイズ]"].join("\r\n").encode('CP932').b
-        return 見出し + "\r\n".b + 行 + "\r\n".b
-      end
-
       対象 = /^#{Regexp.escape('ローマ字='.encode('CP932').b)}\h*/n
       雛形 = 雛形.b
       unless 雛形.start_with?('[環境]'.encode('CP932').b) && 雛形 =~ 対象

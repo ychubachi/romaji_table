@@ -13,9 +13,8 @@ end
 
 # 変換表，配列図，shunti IMEの配列ファイル，ATOKのスタイルファイルを作り直す
 #
-# tables/atokのファイルは，ローマ字の設定だけを含む．
-# 自分のATOKから出力したスタイルファイル（tmp/ATOK36.STY）があれば，キーや表示色の
-# 設定を残したファイルもtmpに作る（個人の設定を含むので，公開しない）．
+# ATOK用は，自分のATOKから出力したスタイルファイル（tmp/ATOK36.STY）があるときだけ，
+# tmpに作る（キーや表示色など，個人の設定を含むので公開しない）．
 # 場所は，環境変数ATOKで変えられる（例: rake tables ATOK=~/ATOK36.STY）
 desc '各IME用の変換表と配列図を生成する'
 task :tables do
@@ -41,11 +40,11 @@ task :tables do
     見出し = "#! name たんたん配列（仮称，#{鍵盤 == 'qwerty' ? 'QWERTY' : 'Dvorak'}版）\n#! kind romaji\n#! base empty\n"
     書込.call("tables/shunti-ime/layout_tantan-#{鍵盤}.tsv", 見出し.b + File.binread("tables/mozc/tantan-#{鍵盤}.txt"))
     生成.call("docs/images/layout-#{鍵盤}.svg", 'script/layout_svg', 鍵盤, "tables/mozc/tantan-#{鍵盤}.txt")
-    生成.call("tables/atok/tantan-#{鍵盤}.STY", 'bin/romaji_table', '--atok', 定義)
     next unless File.file?(雛形)
     mkdir_p 'tmp', verbose: false
     生成.call("tmp/tantan_#{鍵盤}.STY", 'bin/romaji_table', "--atok=#{雛形}", 定義)
   end
+  puts "ATOK用は作りませんでした（#{雛形}がありません）" unless File.file?(雛形)
 end
 
 task :default => [:spec, :cucumber]
