@@ -10,8 +10,8 @@
 
 ![たんたん配列（仮称）の配列図（QWERTY版）](docs/images/layout-qwerty.svg)
 
-- [QWERTY版](docs/MANUAL-qwerty.org)（変換表は`tables/tantan-qwerty.txt`）
-- [Dvorak版](docs/MANUAL-dvorak.org)（変換表は`tables/tantan-dvorak.txt`）
+- [QWERTY版](docs/MANUAL-qwerty.org)（変換表は`tables/mozc/tantan-qwerty.txt`）
+- [Dvorak版](docs/MANUAL-dvorak.org)（変換表は`tables/mozc/tantan-dvorak.txt`）
 
 変換表をIMEに読み込む方法も，マニュアルにあります．
 
@@ -27,7 +27,7 @@ Ruby 4.1で動作を確認しています．
 
 定義ファイルから変換表を作ります．
 
-    $ bin/romaji_table layouts/tantan-qwerty.rb > tables/tantan-qwerty.txt
+    $ bin/romaji_table layouts/tantan-qwerty.rb > tables/mozc/tantan-qwerty.txt
 
 Windows版ATOKのスタイルファイルも作成できます．
 
@@ -35,8 +35,9 @@ Windows版ATOKのスタイルファイルも作成できます．
 
 `layouts/`には，次の定義があります．
 
-- `tantan.rb`: たんたん配列（Dvorak版）
+- `tantan.rb`: たんたん配列（QWERTY版とDvorak版に共通の定義）
 - `tantan-qwerty.rb`: たんたん配列（QWERTY版）
+- `tantan-dvorak.rb`: たんたん配列（Dvorak版）
 - `JLOD.rb`: JLOD配列
 - `訓令式.rb`: 訓令式ローマ字
 
@@ -47,8 +48,8 @@ Windows版ATOKのスタイルファイルも作成できます．
     $ bundle exec rake tables
     $ bundle exec rake
 
-`tables/`の`layout_*.tsv`は，shunti IME（Windows版）用の配列ファイルです．
-`tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，ATOK用のファイルも`tmp/`に作ります．
+`tables/mozc/`はMozc・Google日本語入力用，`tables/atok/`はWindows版ATOK用（ローマ字の設定だけ），`tables/shunti-ime/`はshunti IME（Windows版）用です．
+`tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，キーなどの設定を残したATOK用のファイルも`tmp/`に作ります．
 テストでは，マニュアルにある打ち方の例が変換表と一致するかも確かめます．
 
 ## ライセンス

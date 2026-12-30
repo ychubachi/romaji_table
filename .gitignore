@@ -1,23 +1,13 @@
+# Bundler・gem
+/.bundle/
+/vendor/
+/pkg/
 *.gem
-*.rbc
-.bundle
-.config
-.yardoc
-InstalledFiles
-_yardoc
-coverage
-/doc/
-/lib/bundler/man/
-pkg
-rdoc
-/spec/reports/
-/test/tmp/
-/test/version_tmp/
-tmp
-/vendor/bundle/
-/.yardoc/
-/doc/
+
+# テストと文書の生成物
 /coverage/
-xmptmp-*
-/latex/auto/jsample.el
-/vendor/bin/
+/doc/
+/.yardoc/
+
+# 作業用（ATOKの個人設定などを置くので，公開しない）
+/tmp/

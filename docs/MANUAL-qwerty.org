@@ -14,17 +14,17 @@
 
 * 準備
 
-変換表 ~tables/tantan-qwerty.txt~ を、MozcまたはGoogle日本語入力に読み込みます。
+変換表 ~tables/mozc/tantan-qwerty.txt~ を、MozcまたはGoogle日本語入力に読み込みます。
 
 1. OSのキーボード配列を、英語（US）のQWERTYにします。
 2. 今のローマ字テーブルを使い続けたい場合は、先にエクスポートして控えを取ります。
 3. Mozcの設定で「ローマ字テーブル」の「編集...」を開きます。
-4. 「編集」メニューの「インポート...」で ~tables/tantan-qwerty.txt~ を選びます。
+4. 「編集」メニューの「インポート...」で ~tables/mozc/tantan-qwerty.txt~ を選びます。
 5. 設定を保存し、アプリケーションを開き直します。
 
 インポートの前に、表の見出し（「入力」など）をクリックしないでください。並べ替えた状態でインポートすると、「出力」の列が空になることがあります。空になったときは、「キャンセル」で画面を閉じ、開き直してからインポートします。
 
-~tables/tantan-dvorak.txt~ はDvorak用です。OSの配列がQWERTYのときは使えません。
+~tables/mozc/tantan-dvorak.txt~ はDvorak用です。OSの配列がQWERTYのときは使えません。
 
 ** ATOK（Windows版）で使う
 
@@ -40,11 +40,13 @@ bin/romaji_table --atok=ATOK36.STY layouts/tantan-qwerty.rb > tantan.STY
 
 変換規則は、Mozc用と同じ503個です（ATOKに登録できるのは550個まで）。
 
+コマンドを使わずに、 ~tables/atok/tantan-qwerty.STY~ を読み込む方法もあります。このファイルにはローマ字の設定だけが入っています。ATOKでの読み込みはまだ試していないので、先に手順1で今のスタイルの控えを取ってください。
+
 ** shunti IME（Windows版）で使う
 
 [[https://github.com/shuntilettuce/Japanese-IME-for-HarmonyOS-next][shunti IME]]では、配列のファイルを設定のフォルダーに置いて使います。Windows版で動作を確認しています。
 
-1. ~tables/layout_tantan-qwerty.tsv~ を、 ~%APPDATA%\shunti IME\~ にコピーします。
+1. ~tables/shunti-ime/layout_tantan-qwerty.tsv~ を、 ~%APPDATA%\shunti IME\~ にコピーします。
 2. shunti IMEの設定の「キー配列」で、「たんたん配列」を選びます。
 
 - 数字のすぐあとの ~,~ ~.~ ~/~ は、かなではなく記号になります。「100円」は、 ~100l zn~ と打ちます（ ~100.~ では「100。」になります）。
@@ -270,5 +272,5 @@ bin/romaji_table --atok=ATOK36.STY layouts/tantan-qwerty.rb > tantan.STY
 * 変換表の作り直し
 
 #+BEGIN_SRC sh
-bin/romaji_table layouts/tantan-qwerty.rb > tables/tantan-qwerty.txt
+bin/romaji_table layouts/tantan-qwerty.rb > tables/mozc/tantan-qwerty.txt
 #+END_SRC

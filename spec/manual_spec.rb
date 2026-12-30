@@ -2,7 +2,7 @@
 
 # マニュアルにある打ち方の例（「かな ~fh ah~」の形）を，変換表と照合する
 describe '打ち方マニュアル' do
-  root = File.expand_path('../..', __dir__)
+  root = File.expand_path('..', __dir__)
 
   # 打鍵を，変換表の最も長い規則から順に当てはめて，かなにする
   def かなにする(打鍵, 表)
@@ -17,8 +17,8 @@ describe '打ち方マニュアル' do
     結果
   end
 
-  {'docs/MANUAL-qwerty.org' => 'tables/tantan-qwerty.txt',
-   'docs/MANUAL-dvorak.org' => 'tables/tantan-dvorak.txt'}.each do |マニュアル, 変換表|
+  {'docs/MANUAL-qwerty.org' => 'tables/mozc/tantan-qwerty.txt',
+   'docs/MANUAL-dvorak.org' => 'tables/mozc/tantan-dvorak.txt'}.each do |マニュアル, 変換表|
     it "#{マニュアル}の例は，#{変換表}と一致する" do
       表 = File.readlines("#{root}/#{変換表}", chomp: true, encoding: 'UTF-8').to_h {|行| 行.split("\t")}
       位置 = 表.to_h {|鍵, かな| [かな, 鍵]}

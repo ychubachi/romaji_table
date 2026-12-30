@@ -16,9 +16,11 @@ end
 
 # 変換表，配列図，shunti IMEの配列ファイル，ATOKのスタイルファイルを作り直す
 #
-# ATOK用は，元になるスタイルファイルがあるときだけ作る．
+# tables/atokのファイルは，ローマ字の設定だけを含む．
+# 自分のATOKから出力したスタイルファイル（tmp/ATOK36.STY）があれば，キーや表示色の
+# 設定を残したファイルもtmpに作る（個人の設定を含むので，公開しない）．
 # 場所は，環境変数ATOKで変えられる（例: rake tables ATOK=~/ATOK36.STY）
-desc '変換表と配列図（とATOKのスタイルファイル）を生成する'
+desc '各IME用の変換表と配列図を生成する'
 task :tables do
   雛形 = File.expand_path(ENV['ATOK'] || 'tmp/ATOK36.STY')
   abort "ファイルが見つかりません: #{雛形}" if ENV['ATOK'] && !File.file?(雛形)
@@ -34,18 +36,19 @@ task :tables do
     書込.call(出力先, 内容)
   end
 
-  {'tantan' => 'dvorak', 'tantan-qwerty' => 'qwerty'}.each do |定義, 鍵盤|
-    生成.call("tables/tantan-#{鍵盤}.txt", 'bin/romaji_table', "layouts/#{定義}.rb")
+  %w[dvorak qwerty].each do |鍵盤|
+    定義 = "layouts/tantan-#{鍵盤}.rb"
+    生成.call("tables/mozc/tantan-#{鍵盤}.txt", 'bin/romaji_table', 定義)
     # shunti IMEの配列ファイルは，変換表の先頭に見出しを付けたもの
     # （base emptyは，標準のローマ字を使わない指定）
     見出し = "#! name たんたん配列（仮称，#{鍵盤 == 'qwerty' ? 'QWERTY' : 'Dvorak'}版）\n#! kind romaji\n#! base empty\n"
-    書込.call("tables/layout_tantan-#{鍵盤}.tsv", 見出し.b + File.binread("tables/tantan-#{鍵盤}.txt"))
-    生成.call("docs/images/layout-#{鍵盤}.svg", 'script/layout_svg', 鍵盤, "tables/tantan-#{鍵盤}.txt")
+    書込.call("tables/shunti-ime/layout_tantan-#{鍵盤}.tsv", 見出し.b + File.binread("tables/mozc/tantan-#{鍵盤}.txt"))
+    生成.call("docs/images/layout-#{鍵盤}.svg", 'script/layout_svg', 鍵盤, "tables/mozc/tantan-#{鍵盤}.txt")
+    生成.call("tables/atok/tantan-#{鍵盤}.STY", 'bin/romaji_table', '--atok', 定義)
     next unless File.file?(雛形)
     mkdir_p 'tmp', verbose: false
-    生成.call("tmp/tantan_#{鍵盤}.STY", 'bin/romaji_table', "--atok=#{雛形}", "layouts/#{定義}.rb")
+    生成.call("tmp/tantan_#{鍵盤}.STY", 'bin/romaji_table', "--atok=#{雛形}", 定義)
   end
-  puts "ATOK用は作りませんでした（#{雛形}がありません）" unless File.file?(雛形)
 end
 
 task :default => [:spec, :cucumber]

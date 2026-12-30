@@ -14,17 +14,17 @@
 
 * 準備
 
-変換表 ~tables/tantan-dvorak.txt~ を、MozcまたはGoogle日本語入力に読み込みます。
+変換表 ~tables/mozc/tantan-dvorak.txt~ を、MozcまたはGoogle日本語入力に読み込みます。
 
 1. OSのキーボード配列を、英語（Dvorak）にします。
 2. 今のローマ字テーブルを使い続けたい場合は、先にエクスポートして控えを取ります。
 3. Mozcの設定で「ローマ字テーブル」の「編集...」を開きます。
-4. 「編集」メニューの「インポート...」で ~tables/tantan-dvorak.txt~ を選びます。
+4. 「編集」メニューの「インポート...」で ~tables/mozc/tantan-dvorak.txt~ を選びます。
 5. 設定を保存し、アプリケーションを開き直します。
 
 インポートの前に、表の見出し（「入力」など）をクリックしないでください。並べ替えた状態でインポートすると、「出力」の列が空になることがあります。空になったときは、「キャンセル」で画面を閉じ、開き直してからインポートします。
 
-~tables/tantan-qwerty.txt~ はQWERTY用です。OSの配列がDvorakのときは使えません。
+~tables/mozc/tantan-qwerty.txt~ はQWERTY用です。OSの配列がDvorakのときは使えません。
 
 ** ATOK（Windows版）で使う
 
@@ -35,16 +35,18 @@ ATOKでは、スタイルファイルを作って読み込みます。ATOK 36で
 3. ［スタイル操作］の［ファイルを指定して追加］で、できたファイルを読み込みます。
 
 #+BEGIN_SRC sh
-bin/romaji_table --atok=ATOK36.STY layouts/tantan.rb > tantan.STY
+bin/romaji_table --atok=ATOK36.STY layouts/tantan-dvorak.rb > tantan.STY
 #+END_SRC
 
 変換規則は、Mozc用と同じ503個です（ATOKに登録できるのは550個まで）。
+
+コマンドを使わずに、 ~tables/atok/tantan-dvorak.STY~ を読み込む方法もあります。このファイルにはローマ字の設定だけが入っています。ATOKでの読み込みはまだ試していないので、先に手順1で今のスタイルの控えを取ってください。
 
 ** shunti IME（Windows版）で使う
 
 [[https://github.com/shuntilettuce/Japanese-IME-for-HarmonyOS-next][shunti IME]]では、配列のファイルを設定のフォルダーに置いて使います。Windows版で動作を確認しています。
 
-1. ~tables/layout_tantan-dvorak.tsv~ を、 ~%APPDATA%\shunti IME\~ にコピーします。
+1. ~tables/shunti-ime/layout_tantan-dvorak.tsv~ を、 ~%APPDATA%\shunti IME\~ にコピーします。
 2. shunti IMEの設定の「キー配列」で、「たんたん配列」を選びます。
 
 - OSのキーボード配列は、Dvorakのまま使います。
@@ -271,5 +273,5 @@ bin/romaji_table --atok=ATOK36.STY layouts/tantan.rb > tantan.STY
 * 変換表の作り直し
 
 #+BEGIN_SRC sh
-bin/romaji_table layouts/tantan.rb > tables/tantan-dvorak.txt
+bin/romaji_table layouts/tantan-dvorak.rb > tables/mozc/tantan-dvorak.txt
 #+END_SRC
