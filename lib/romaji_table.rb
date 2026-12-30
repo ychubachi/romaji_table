@@ -2,7 +2,12 @@
 require_relative "romaji_table/version"
 require_relative "romaji_table/c生成器"
 
+# ローマ字入力の変換表を作るDSL
+#
+# require 'romaji_table'とすると，{RomajiTable::C生成器}のメソッドを，
+# レシーバーを書かずに使えるようになる．
 module RomajiTable
+  # DSLのメソッドを，{C生成器}の実体に渡す
   module Delegator
     def self.delegate(*methods)
       methods.each do |method_name|

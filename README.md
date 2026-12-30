@@ -52,6 +52,10 @@ Windows版ATOKのスタイルファイルも作成できます．
 `tmp/ATOK36.STY`（ATOKから出力したスタイルファイル）があれば，キーなどの設定を残したATOK用のファイルも`tmp/`に作ります．
 テストでは，マニュアルにある打ち方の例が変換表と一致するかも確かめます．
 
+DSLのメソッドの説明（APIの文書）は，次のコマンドで`doc/`に作れます．
+
+    $ bundle exec rake yard
+
 ## ライセンス
 
 MITライセンスです（[LICENSE.txt](LICENSE.txt)）．

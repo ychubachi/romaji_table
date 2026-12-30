@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 module RomajiTable
+  # 鍵の位置（左右，段，番号）と，刻印の対応
   class C鍵盤
     attr :鍵盤
     attr :母音

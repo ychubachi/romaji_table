@@ -24,7 +24,6 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "simplecov"
   spec.add_development_dependency "pry"
   spec.add_development_dependency 'yard'
-  spec.add_development_dependency 'yard-rspec'
   spec.add_development_dependency 'ice_nine'
   spec.add_development_dependency 'aruba'
   spec.add_development_dependency 'cucumber'

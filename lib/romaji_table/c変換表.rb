@@ -3,6 +3,7 @@ require_relative 'c鍵盤'
 require_relative 'catokスタイル'
 
 module RomajiTable
+  # 変換規則（打鍵とかなの組）を集めて，IMEの形式で書き出す
   class C変換表
     class C変換 < Struct.new(:文字, :打鍵順, :次開始鍵)
     end

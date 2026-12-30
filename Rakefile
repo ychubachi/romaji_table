@@ -4,10 +4,7 @@ require 'rspec/core/rake_task'
 RSpec::Core::RakeTask.new(:spec)
 
 require 'yard'
-YARD::Rake::YardocTask.new do |t|
-  t.files   = ['lib/**/*.rb', 'layouts/*.rb', 'spec/**/*_spec.rb']
-  t.options = ['--private'] # optional arguments
-end
+YARD::Rake::YardocTask.new  # 対象とオプションは，.yardoptsに書く
 
 require 'cucumber/rake/task'
 Cucumber::Rake::Task.new do |t|

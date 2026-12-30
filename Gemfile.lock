@@ -86,8 +86,6 @@ GEM
     tempfile (0.3.2)
     thor (1.5.0)
     yard (0.9.49)
-    yard-rspec (0.1)
-      yard
 
 PLATFORMS
   ruby
@@ -104,7 +102,6 @@ DEPENDENCIES
   rspec (~> 3.0)
   simplecov
   yard
-  yard-rspec
 
 CHECKSUMS
   aruba (3.0.1) sha256=73bed71f8b5f7f8ace2a2ad3d8bbae3369fdcd1dd677978db9db02192913c2bd
@@ -147,7 +144,6 @@ CHECKSUMS
   tempfile (0.3.2) sha256=5c35f90a620e429fb948ef54decf774dc26d36c2d63d285a2914884c42d80482
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
   yard (0.9.49) sha256=f231d927b3349e42271b0fc76d8458df9ff14ff40f0bae28ad13d960a43a147d
-  yard-rspec (0.1) sha256=f59e3070cdca303fa460f43ad7adbbffa0a6c5d6b79651b6d03fb87778815db5
 
 BUNDLED WITH
   4.1.4
